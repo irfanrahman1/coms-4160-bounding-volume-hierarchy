@@ -6,6 +6,24 @@ double point_box_squared_distance(
 {
   ////////////////////////////////////////////////////////////////////////////
   // Replace with your code here
-  return 0;
+  double total = 0;
+
+  for(int i = 0; i < 3; i++) {
+      double q = query(i);
+      double box_min = box.min_corner(i);
+      double box_max = box.max_corner(i);
+
+      double gap = 0;
+      if(q < box_min) {
+          gap = box_min - q;
+      }
+      else if(q > box_max) {
+          gap = q - box_max;
+      }
+
+      total = total + gap * gap;
+  }
+
+  return total;
   ////////////////////////////////////////////////////////////////////////////
 }

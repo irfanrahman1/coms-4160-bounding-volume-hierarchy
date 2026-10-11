@@ -5,7 +5,15 @@ bool box_box_intersect(
 {
   ////////////////////////////////////////////////////////////////////////////
   // Replace with your code here:
-  return false;
+  for(int i = 0; i < 3; i++) {
+      if(A.max_corner(i) < B.min_corner(i)) {
+          return false;
+      }
+      if(B.max_corner(i) < A.min_corner(i)) {
+          return false;
+      }
+  }
+  return true;
   ////////////////////////////////////////////////////////////////////////////
 }
 

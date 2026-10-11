@@ -10,6 +10,16 @@ void nearest_neighbor_brute_force(
   ////////////////////////////////////////////////////////////////////////////
   // Replace with your code here:
   I = -1;
-  sqrD = 0;
+  sqrD = std::numeric_limits<double>::infinity();
+
+  for(int i = 0; i < points.rows(); i++) {
+      Eigen::RowVector3d difference = points.row(i) - query;
+      double distance = difference.squaredNorm();
+
+      if(distance < sqrD) {
+          sqrD = distance;
+          I = i;
+      }
+  }
   ////////////////////////////////////////////////////////////////////////////
 }
